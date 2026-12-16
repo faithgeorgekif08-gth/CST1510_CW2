@@ -10,9 +10,12 @@ from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+from app_model.Theme import apply_theme
 
 st.set_page_config(page_title="CoronaPulse", layout="wide")
+
 init_session()
+apply_theme()
 
 conn = connect_database()
 create_user_table(conn)
@@ -20,8 +23,17 @@ create_user_table(conn)
 st.title("Corona Scope")
 
 if st.session_state["logged_in"]:
-    st.success(f"You are logged in as {st.session_state['username']}.")
-    st.write("Use the menu on the left: **Data**, **Dashboard** and **Manage**.")
+
+    st.success(
+        f"Welcome to Corona Scope, {st.session_state['username']}!"
+    )
+
+    st.write("Explore your COVID-19 data using the sidebar.")
+
+    st.info(
+        "Use the sidebar to access Data, Dashboard, Manage, "
+        "Profile and Settings."
+    )
     if st.button("Log out"):
         log_out()
         st.rerun()
@@ -32,7 +44,7 @@ else:
         with st.form("login_form"):
             username = st.text_input("Username")
             password = st.text_input("Password", type="password")
-            #email = st.text_input("Email", type='email')
+            # email = st.text_input("Email", type='email')
             submitted = st.form_submit_button("Log in")
         if submitted:
             ok, message = login_user(conn, username, password)
