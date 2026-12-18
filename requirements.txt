@@ -4,5 +4,6 @@ bcrypt
 streamlit
 openai
 pytest
-plotly.express
-openpyxlreportlab
+plotly
+openpyxl
+reportlab
