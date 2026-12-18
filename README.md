@@ -37,6 +37,4 @@ To use the Ask AI page, copy `.streamlit/secrets.toml.example` to `.streamlit/se
 | `tests/` | automatic checks |
 | `requirements.txt`| all the needed modules to be installed |
 
-### GitHub repository link
-**Link:** |for the coursework, https://github.com/faithgeorgekif08-gth/CST1510_CW2
 
